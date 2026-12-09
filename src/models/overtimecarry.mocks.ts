@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 
-import { type OvertimecarryRow } from "./overtimecarry.js";
+import type { OvertimecarryRow } from "./overtimecarry.js";
 
 type Options = {
   count?: number;

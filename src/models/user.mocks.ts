@@ -34,6 +34,7 @@ export const createUserMocks = ({
       active: faker.number.int({ min: 0, max: 10 }) > 2,
       timeformat12h: faker.datatype.boolean(),
       weekstartMonday: faker.datatype.boolean(),
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- mock covers every API field
       weekendFriday: faker.datatype.boolean(),
       language: [UserLanguage.De, UserLanguage.En, UserLanguage.Fr][index % 3]!,
       timezone: faker.location.timeZone(),
@@ -41,11 +42,13 @@ export const createUserMocks = ({
       canGenerallySeeAbsences: faker.datatype.boolean(),
       canGenerallyManageAbsences: faker.datatype.boolean(),
       canAddCustomers: faker.datatype.boolean(),
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- mock covers every API field
       worktimeRegulationId: null,
       teamsId: null,
       editLock: "2018-12-31",
       editLockDyn: null,
       editLockSync: faker.datatype.boolean(),
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- mock covers every API field
       nonbusinessGroupsId: null,
       initials: faker.string.alpha({ length: 2 }).toUpperCase(),
       workTimeEditLockDays,

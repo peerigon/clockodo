@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 
 import { isoDateFromDateTime, isoUtcDateTimeFromDateTime } from "../lib/dateTime.js";
-import { type Project } from "./project.js";
+import type { Project } from "./project.js";
 
 export const createProjectMocks = ({
   count = 1,

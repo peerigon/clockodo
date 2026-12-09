@@ -1,4 +1,4 @@
-import { type BudgetNotificationThreshold } from "./project.js";
+import type { BudgetNotificationThreshold } from "./project.js";
 
 export type Subproject = {
   id: number;

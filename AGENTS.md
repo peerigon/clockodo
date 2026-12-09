@@ -28,7 +28,7 @@ This project uses npm scripts for all development tasks:
 - **Format check**: `npm run test:format` - Oxfmt format validation
 
 **Important**: Use the typescript-lsp MCP (`getDiagnostics`, `getTypeAtPosition`, `getDefinition`, etc.) for type information
-**Important**: Use the vitest-server MCP to run individual tests.
+**Important**: Run individual tests with `npx vitest --run <file>` (a path or a name filter), never the whole suite while iterating.
 **Important**: Use the eslint MCP to check for linting errors.
 
 ## Project Structure
@@ -55,7 +55,7 @@ This project uses npm scripts for all development tasks:
 
 ## Commit Messages
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) for all commit messages (e.g. `feat: ...`, `fix: ...`, `chore: ...`).
+Use [Conventional Commits](https://www.conventionalcommits.org/) for all commit messages (e.g. `feat: ...`, `fix: ...`, `chore: ...`). This is enforced by commitlint via a `commit-msg` git hook (`.husky/commit-msg`, config in `commitlint.config.js`) for local feedback, and by `.github/workflows/lint-pr-title.yml`, which lints the PR title in CI — the authoritative check, since `main` uses squash-merge with the PR title as the commit message.
 
 ## Template as a git remote
 
@@ -66,6 +66,18 @@ git remote set-url --push template DISABLED
 ```
 
 Verify with `git remote -v`: `template` should show a normal fetch URL and `DISABLED` (or empty) for push.
+
+## Opening pull requests
+
+Projects generated from this template usually have a `template` git remote pointing at `peerigon/template` (see "Template as a git remote" above) — whether the project is a literal **GitHub fork** (Option A) or an existing repo that merged the template in (Option B). Either way, `gh` sees a remote pointing at `peerigon/template` and both the web UI's compare page and a fresh `gh` checkout default a new pull request's base to that **upstream** repo. A PR opened that way targets the template, and checks that depend on the project's own repo (CODEOWNERS, rulesets) then fail against the wrong repository.
+
+Run this once per clone of the project's repo:
+
+```bash
+gh repo set-default <owner>/<repo>
+```
+
+After that `gh pr create` targets the right repo. Verify with `gh repo set-default --view`; if it ever points elsewhere, re-run the command above or use `gh pr create --repo <owner>/<repo>` explicitly.
 
 ## Pulling Updates from Template
 

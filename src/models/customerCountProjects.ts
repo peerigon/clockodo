@@ -1,4 +1,4 @@
-import { type Customer } from "./customer.js";
+import type { Customer } from "./customer.js";
 
 export type CustomerCountProjects = {
   customersId: Customer["id"];

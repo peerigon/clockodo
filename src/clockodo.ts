@@ -18,56 +18,53 @@ import {
 import { assertExists } from "./lib/assert.ts";
 import { camelCaseToSnakeCase } from "./lib/mappings.js";
 import * as REQUIRED from "./lib/requiredParams.js";
-import { type Absence } from "./models/absence.js";
-import {
-  type AddAccessGroupParams,
-  type DeleteAccessGroupParams,
-  type EditAccessEntityGeneralParams,
-  type EditAccessEntityGeneralProjectOrServiceParams,
-  type EditAccessEntityParams,
-  type EditAccessEntityProjectOrServiceParams,
-  type EditAccessGroupParams,
-  type UsersAccessCustomersProjects,
-  type UsersAccessServices,
+import type { Absence } from "./models/absence.js";
+import type {
+  AddAccessGroupParams,
+  DeleteAccessGroupParams,
+  EditAccessEntityGeneralParams,
+  EditAccessEntityGeneralProjectOrServiceParams,
+  EditAccessEntityParams,
+  EditAccessEntityProjectOrServiceParams,
+  EditAccessGroupParams,
+  UsersAccessCustomersProjects,
+  UsersAccessServices,
 } from "./models/accessControl.js";
-import { type AccessGroup } from "./models/accessGroup.js";
-import { type Customer } from "./models/customer.js";
-import { type CustomerCountProjects } from "./models/customerCountProjects.js";
-import { type EntriesText } from "./models/entriesText.js";
-import {
-  type BillabilityFilter,
-  type ClockingTimeEntryBillability,
-  type Entry,
-  type LumpsumServiceEntry,
-  type LumpsumValueEntry,
-  type TimeEntry,
+import type { AccessGroup } from "./models/accessGroup.js";
+import type { Customer } from "./models/customer.js";
+import type { CustomerCountProjects } from "./models/customerCountProjects.js";
+import type { EntriesText } from "./models/entriesText.js";
+import type {
+  BillabilityFilter,
+  ClockingTimeEntryBillability,
+  Entry,
+  LumpsumServiceEntry,
+  LumpsumValueEntry,
+  TimeEntry,
 } from "./models/entry.js";
-import { type EntryGroup } from "./models/entryGroup.js";
-import { type Favorite } from "./models/favorite.js";
-import { type HolidaysCarryover } from "./models/holidaysCarryover.js";
-import { type HolidaysQuota } from "./models/holidaysQuota.js";
-import { type LumpsumService } from "./models/lumpsumService.js";
-import { type NonbusinessDay } from "./models/nonbusinessDay.js";
-import { type NonbusinessGroup } from "./models/nonbusinessGroup.js";
-import { type OvertimecarryRow } from "./models/overtimecarry.js";
-import { type OvertimeReduction } from "./models/overtimeReduction.js";
-import { type Project } from "./models/project.js";
-import { type DefaultRate, type Rate } from "./models/rate.js";
-import { type Service } from "./models/service.js";
-import { type Subproject } from "./models/subproject.js";
-import { type Subscription } from "./models/subscription.js";
-import { type TargethoursRow, type TargethoursRowInput } from "./models/targethours.js";
-import { type Team } from "./models/team.js";
-import { type User } from "./models/user.js";
-import { UserReportType, type UserReport } from "./models/userReport.js";
-import {
-  type UsersNonbusinessDay,
-  type UsersNonbusinessGroup,
-} from "./models/usersNonbusinessGroup.js";
-import {
+import type { EntryGroup } from "./models/entryGroup.js";
+import type { Favorite } from "./models/favorite.js";
+import type { HolidaysCarryover } from "./models/holidaysCarryover.js";
+import type { HolidaysQuota } from "./models/holidaysQuota.js";
+import type { LumpsumService } from "./models/lumpsumService.js";
+import type { NonbusinessDay } from "./models/nonbusinessDay.js";
+import type { NonbusinessGroup } from "./models/nonbusinessGroup.js";
+import type { OvertimecarryRow } from "./models/overtimecarry.js";
+import type { OvertimeReduction } from "./models/overtimeReduction.js";
+import type { Project } from "./models/project.js";
+import type { DefaultRate, Rate } from "./models/rate.js";
+import type { Service } from "./models/service.js";
+import type { Subproject } from "./models/subproject.js";
+import type { Subscription } from "./models/subscription.js";
+import type { TargethoursRow, TargethoursRowInput } from "./models/targethours.js";
+import type { Team } from "./models/team.js";
+import type { User } from "./models/user.js";
+import type { UserReportType, UserReport } from "./models/userReport.js";
+import type { UsersNonbusinessDay, UsersNonbusinessGroup } from "./models/usersNonbusinessGroup.js";
+import type {
   WorkTimeChangeRequestStatus,
-  type WorkTimeChangeRequest,
-  type WorkTimeDay,
+  WorkTimeChangeRequest,
+  WorkTimeDay,
 } from "./models/workTimes.js";
 
 export class Clockodo {

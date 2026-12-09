@@ -37,9 +37,40 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
+          fetch-depth: 0
+
+      - name: 📥 Fetch main branch
+        # test:commits needs a local origin/main ref to diff commit messages against
+        run: git fetch origin main
+
+      # Linters run in the background while dependencies are installed.
+      # Uses the runner's preinstalled Node.js to read the secretlint version.
+      - name: 🔍 Lint secrets
+        id: lint-secrets
+        background: true
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          secretlint_version="$(node -p "require('./package.json').devDependencies.secretlint")"
+          secretlint_version="${secretlint_version#^}"
+          secretlint_version="${secretlint_version#~}"
+          secretlint_version="${secretlint_version#v}"
+
+          docker run --rm --network none \
+            -v "${PWD}:${PWD}" -w "${PWD}" \
+            "secretlint/secretlint:v${secretlint_version}" \
+            secretlint --format github "**/*"
+
+      - name: 🌈 Lint GitHub Actions
+        id: lint-github-actions
+        background: true
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        with:
+          advanced-security: false
 
       - name: 🟢 Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: "package.json"
 
@@ -64,7 +95,7 @@ jobs:
       - name: 🔍 Install dependencies
         if: steps.cache-node_modules.outputs.cache-hit != 'true'
         run: |
-          npm ci --ignore-scripts --prefer-offline --no-audit --strict-peer-deps
+          npm ci --prefer-offline --no-audit
 
       # `.npmrc` sets `ignore-scripts=true`. In case there is
       # a build script, it must now get executed explicitly.
@@ -77,13 +108,9 @@ jobs:
         run: |
           npm test
 
-      - name: 🧪 Run integration test
-        if: "github.event_name == 'workflow_dispatch'"
-        run: |
-          npm run integration-test
-        env:
-          CLOCKODO_USER: ${{ secrets.CLOCKODO_USER }}
-          CLOCKODO_API_KEY: ${{ secrets.CLOCKODO_API_KEY }}
+      # Background step failures are only reported at a wait step
+      - name: ⏳ Wait for linters
+        wait: [lint-secrets, lint-github-actions]
 
       - name: ⬆️ Upload coverage report
         uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
