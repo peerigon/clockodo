@@ -1,4 +1,4 @@
-import { type ClockingTimeEntryBillability } from "./entry.js";
+import type { ClockingTimeEntryBillability } from "./entry.js";
 
 export enum FavoriteColor {
   BloodOrange = 1,

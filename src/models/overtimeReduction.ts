@@ -1,5 +1,5 @@
-import { type IsoDate } from "./dateTime.js";
-import { type User } from "./user.js";
+import type { IsoDate } from "./dateTime.js";
+import type { User } from "./user.js";
 
 export type OvertimeReduction = {
   id: number;

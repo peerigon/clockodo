@@ -1,4 +1,4 @@
-import { type IsoDate } from "./dateTime.js";
+import type { IsoDate } from "./dateTime.js";
 
 export type SubscriptionPlan = {
   planId: number;

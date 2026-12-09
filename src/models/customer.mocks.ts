@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 
-import { type Customer } from "./customer.js";
+import type { Customer } from "./customer.js";
 
 export const createCustomerMocks = ({ count = 1 }: { count?: number } = {}): Array<Customer> => {
   return Array.from({ length: count }, (_, index): Customer => {

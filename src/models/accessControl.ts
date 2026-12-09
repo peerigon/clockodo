@@ -1,9 +1,9 @@
-import { type AccessToCustomersProjects, type AccessToServices } from "./access.js";
-import {
-  type AccessGroup,
-  type AccessProjectOrServiceValue,
-  type AccessType,
-  type AccessValue,
+import type { AccessToCustomersProjects, AccessToServices } from "./access.js";
+import type {
+  AccessGroup,
+  AccessProjectOrServiceValue,
+  AccessType,
+  AccessValue,
 } from "./accessGroup.js";
 
 export type UsersAccessCustomersProjects = {
