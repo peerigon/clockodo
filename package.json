@@ -90,7 +90,7 @@
     "oxlint": "^1.89.0",
     "oxlint-tsgolint": "^7.0.2008",
     "pin-github-action": "^3.5.1",
-    "secretlint": "^13.0.7",
+    "secretlint": "^15.1.0",
     "semantic-release": "^25.0.9",
     "timezone-mock": "^1.4.2",
     "ts-lsp-mcp": "0.1.3",
